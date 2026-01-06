@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Payment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f2f2f2;
+        }
+        .box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3>Pay via UPI</h3>
+    <p>Amount: ₹53960</p>
+    <button onclick="payNow()">Pay Now</button>
+</div>
+
+<script>
+function payNow() {
+    var amount = 53960; // Fixed amount
+    var upiId = "6376507216@pthdfc"; // यहाँ अपना UPI ID डालें
+    var payeeName = "Amazon"; // यहाँ account holder का नाम डालें
+
+    var url = "upi://pay?pa=" + upiId + 
+              "&pn=" + encodeURIComponent(payeeName) + 
+              "&am=" + amount + 
+              "&cu=INR";
+
+    window.location.href = url; // UPI app open होगी
+}
+</script>
+
+</body>
+</html>
